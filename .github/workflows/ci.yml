@@ -211,8 +211,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      RUNC_VERSION: 1.5.3
-      RUNC_SHA256: 50dcc0b257d724fe07f3852c2dda52340223f038227c7572644eec870741223e
+      RUNC_VERSION: 1.6.0
+      RUNC_SHA256: 84da88622bbfa6dcccf52262ef52e81847ff5831190be71fdc7db1358bd199a4
       CRUN_VERSION: "1.31"
       CRUN_SHA256: 8cacae171bb0e5f9e275adac2eeb2c6ec8c69fdedff7b008eadd8cdd25b0d349
     steps:
@@ -697,7 +697,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      GORELEASER_VERSION: v2.20.3
+      GORELEASER_VERSION: v2.20.5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
