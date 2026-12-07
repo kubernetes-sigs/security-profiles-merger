@@ -21,8 +21,8 @@ concurrency:
 # .go-version holds the stable Go the binaries are built with, the same one
 # ci.yml tests and scans with govulncheck; go.mod only sets the floor.
 env:
-  COSIGN_VERSION: v3.1.4
-  GORELEASER_VERSION: v2.20.3
+  COSIGN_VERSION: v3.1.6
+  GORELEASER_VERSION: v2.20.5
 
 jobs:
   # A tag can be pushed at any commit, so this workflow runs the gate

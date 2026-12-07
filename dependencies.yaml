@@ -57,7 +57,7 @@ dependencies:
         match: "syft-version: v"
 
   - name: goreleaser
-    version: 2.20.3
+    version: 2.20.5
     upstream:
       flavour: github
       url: goreleaser/goreleaser
@@ -68,7 +68,7 @@ dependencies:
         match: "GORELEASER_VERSION: v"
 
   - name: cosign
-    version: 3.1.4
+    version: 3.1.6
     upstream:
       flavour: github
       url: sigstore/cosign
@@ -93,7 +93,7 @@ dependencies:
   # so a bump updates the checksum there too, from the release's
   # runc.sha256sum or CHECKSUMS file.
   - name: runc
-    version: 1.5.3
+    version: 1.6.0
     upstream:
       flavour: github
       url: opencontainers/runc
