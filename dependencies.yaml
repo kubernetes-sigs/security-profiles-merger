@@ -13,7 +13,7 @@ dependencies:
   # publishes tags but no GitHub releases, and its tags are not semver, so
   # the official image's tags are what upstream is read from.
   - name: go
-    version: 1.27.4
+    version: 1.27.5
     upstream:
       flavour: container
       registry: golang
@@ -35,7 +35,7 @@ dependencies:
         match: ^GO_FLOOR
 
   - name: golangci-lint
-    version: 2.15.0
+    version: 2.16.0
     upstream:
       flavour: github
       url: golangci/golangci-lint
@@ -57,7 +57,7 @@ dependencies:
         match: "syft-version: v"
 
   - name: goreleaser
-    version: 2.20.5
+    version: 2.20.6
     upstream:
       flavour: github
       url: goreleaser/goreleaser

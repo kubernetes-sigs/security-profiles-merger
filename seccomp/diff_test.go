@@ -17,7 +17,6 @@ limitations under the License.
 package seccomp_test
 
 import (
-	"encoding/json"
 	"fmt"
 	"reflect"
 	"slices"
@@ -26,6 +25,7 @@ import (
 
 	specs "github.com/opencontainers/runtime-spec/specs-go"
 
+	"sigs.k8s.io/security-profiles-merger/internal/testutil"
 	"sigs.k8s.io/security-profiles-merger/seccomp"
 )
 
@@ -482,9 +482,8 @@ func TestDiffReportsChanges(t *testing.T) {
 			}
 
 			if !reflect.DeepEqual(*diff, test.want) {
-				got, _ := json.Marshal(diff)
-				want, _ := json.Marshal(test.want)
-				t.Errorf("Diff =\n%s\nwant\n%s", got, want)
+				t.Errorf("Diff =\n%s\nwant\n%s",
+					testutil.AsJSON(t, diff), testutil.AsJSON(t, test.want))
 			}
 		})
 	}
@@ -633,9 +632,8 @@ func TestDiffListsReports(t *testing.T) {
 			t.Parallel()
 
 			if got := diffLists(t, test.left, test.right); !reflect.DeepEqual(got, test.want) {
-				gotJSON, _ := json.Marshal(got)
-				wantJSON, _ := json.Marshal(test.want)
-				t.Errorf("diff of the lists =\n%s\nwant\n%s", gotJSON, wantJSON)
+				t.Errorf("diff of the lists =\n%s\nwant\n%s",
+					testutil.AsJSON(t, got), testutil.AsJSON(t, test.want))
 			}
 		})
 	}
