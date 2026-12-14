@@ -79,3 +79,16 @@ func AssertJSONRoundTrip[T any](t *testing.T, value T) {
 		t.Errorf("round-trip mismatch:\n  got:  %+v\n  want: %+v", got, value)
 	}
 }
+
+// AsJSON renders value as JSON for a failure message, and fails the test
+// if encoding/json cannot encode it.
+func AsJSON(t *testing.T, value any) []byte {
+	t.Helper()
+
+	data, err := json.Marshal(value)
+	if err != nil {
+		t.Fatalf("marshal %T: %v", value, err)
+	}
+
+	return data
+}

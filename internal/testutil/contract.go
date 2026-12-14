@@ -574,10 +574,8 @@ func checkMergeCase[T any](
 		}
 
 		if !reflect.DeepEqual(result, want) {
-			got, _ := json.Marshal(result)
-			wanted, _ := json.Marshal(want)
 			t.Errorf("%s =\n  %s\nwant\n  %s\n(as JSON, which shows no nil or empty slice apart)",
-				name, got, wanted)
+				name, AsJSON(t, result), AsJSON(t, want))
 		}
 
 		if !reflect.DeepEqual(profiles, inputs()) {

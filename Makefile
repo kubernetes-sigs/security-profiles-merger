@@ -2,7 +2,7 @@ GO ?= go
 FUZZTIME ?= 30s
 RACE ?= -race
 
-GOLANGCI_LINT_VERSION = 2.15.0
+GOLANGCI_LINT_VERSION = 2.16.0
 
 # go.mod's go line, the oldest Go the library supports, which every CI job
 # that sets go-version-file to go.mod tests. A bump that raised it, such as
